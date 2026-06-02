@@ -1,0 +1,44 @@
+# ═══════════════════════════════════════════════════════════════
+#  Kids Animal Video Pipeline — Configuration
+#  Copy to config.yaml and fill in your values.
+# ═══════════════════════════════════════════════════════════════
+
+# ── Anthropic (Claude API) ───────────────────────────────────────
+anthropic:
+  api_key: "sk-ant-YOUR_KEY_HERE"       # https://console.anthropic.com
+
+# ── YouTube Data API ─────────────────────────────────────────────
+youtube:
+  api_key: "YOUR_YOUTUBE_DATA_API_KEY"
+  category_id: "27"                     # 27 = Education
+  privacy_status: "unlisted"            # ← Use "unlisted" while testing!
+                                        #   Change to "public" when ready
+
+# ── Text-to-Speech ───────────────────────────────────────────────
+tts:
+  engine: "coqui"                       # coqui | pyttsx3 | gtts
+  coqui_model: "tts_models/en/jenny/jenny"
+  rate: 145
+  volume: 1.0
+
+# ── Stable Diffusion XL (scene image generation) ─────────────────
+sdxl:
+  # Art style injected into every scene prompt — try different ones!
+  # Options: "Pixar 3D cartoon" | "Disney 2D animation" |
+  #          "Studio Ghibli watercolor" | "cute chibi cartoon"
+  art_style: "Pixar 3D cartoon"
+  steps: 30                             # Higher = better quality, slower (20-50)
+  guidance_scale: 7.5                   # How closely to follow the prompt (6-9)
+  use_refiner: false                    # true = better detail, needs extra ~2GB VRAM
+
+# ── AnimateDiff (scene animation) ────────────────────────────────
+animatediff:
+  num_frames: 24                        # Frames per scene (24 @ 8fps = ~3 sec)
+  fps: 8                                # Output frames per second
+  steps: 25                             # Inference steps (20-30 is good)
+  guidance_scale: 7.5
+
+# ── Pipeline settings ────────────────────────────────────────────
+pipeline:
+  max_search_results: 25
+  min_transcript_length: 100

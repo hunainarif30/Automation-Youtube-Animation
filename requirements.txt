@@ -1,0 +1,30 @@
+# Kids Animal Video Pipeline — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core
+anthropic>=0.25.0
+PyYAML>=6.0
+
+# YouTube
+google-api-python-client>=2.100.0
+google-auth-httplib2>=0.1.1
+google-auth-oauthlib>=1.0.0
+youtube-transcript-api>=0.6.1
+
+# AI image + animation (GPU required)
+torch>=2.1.0              # Install via: pip install torch --index-url https://download.pytorch.org/whl/cu121
+torchvision>=0.16.0
+diffusers>=0.28.0
+transformers>=4.38.0
+accelerate>=0.27.0
+safetensors>=0.4.0
+Pillow>=10.0.0
+xformers>=0.0.24          # Optional: faster attention, saves VRAM
+
+# TTS
+TTS>=0.22.0               # Coqui TTS (recommended)
+pyttsx3>=2.90             # Windows fallback
+gTTS>=2.3.2               # Google TTS fallback
+
+# Utilities
+huggingface-hub>=0.21.0
